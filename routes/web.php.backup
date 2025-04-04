@@ -1,0 +1,97 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+// Make sure all necessary controllers are imported
+use App\Http\Controllers\UniversityController;
+use App\Http\Controllers\SchoolController; // For /schools and /schools/{slug}
+use App\Http\Controllers\SchoolListController; // For /rizwoods, /cts, /cec
+use App\Http\Controllers\Admin\SchoolController as AdminSchoolController;
+use Illuminate\Http\Request;
+
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+| It's generally best practice to define specific routes before
+| more general or parameterized routes like /schools/{slug}.
+|--------------------------------------------------------------------------
+*/
+
+// --- Your Specific View Routes ---
+// Note: Having '/' defined twice. The first one reached will be used.
+// Consider which definition you want for the absolute root '/'.
+// This one serves the 'main' view directly:
+Route::get('/', function () {
+    return view('main');
+});
+
+Route::get('univ', function () {
+    return view('univ');
+})->name('univ');
+
+// Potential Conflict: '/school' (static view) vs '/schools' (list).
+// If '/schools' is the main list, maybe rename this? Or ensure it's needed.
+Route::get('school', function () {
+    return view('school');
+})->name('school');
+
+// Define '/main' route specifically if needed, but '/' often covers this.
+Route::get('main', function () {
+    return view('main');
+})->name('main'); // Named 'main'
+
+Route::get('final', function () {
+    return view('final');
+});
+
+// Route to display the footer - unusual but kept as requested
+Route::get('/footer', function () {
+    return view('layouts.footer');
+});
+
+
+// --- Your Specific Controller Routes ---
+
+// Keep this if it's a separate feature from the school lists
+Route::get('/universities', [UniversityController::class, 'index'])->name('universities.index');
+
+// Your original specific school routes (kept as requested)
+Route::get('/rizwoods', [SchoolListController::class, 'rizwoods'])->name('schooList.rizwoods');
+Route::get('/cts', [SchoolListController::class, 'cts'])->name('schooList.cts');
+Route::get('/cec', [SchoolListController::class, 'cec'])->name('schooList.cec');
+
+
+// --- Dynamic School List & Detail Routes ---
+
+// Route for the dynamic school listing page (handles search, filter, sort)
+Route::get('/schools', [SchoolController::class, 'index'])->name('schools.index');
+
+// Route for the individual dynamic school detail page (using slug)
+// This MUST come AFTER more specific routes like /schools/create (if you had one)
+Route::get('/schools/{school:slug}', [SchoolController::class, 'show'])->name('schools.show');
+
+
+// --- Admin Routes ---
+// Group routes that require login and are for the admin panel.
+// We keep ONLY the version that includes the 'auth' middleware.
+Route::prefix('admin')
+    ->middleware(['auth']) // Protects all routes in this group
+    ->name('admin.')      // Adds 'admin.' prefix to route names
+    ->group(function () {
+
+        Route::get('/dashboard', function () {
+            return view('admin.dashboard'); // Assumes view 'admin.dashboard' exists
+        })->name('dashboard');
+
+        // Resource route for Schools CRUD
+        Route::resource('schools', AdminSchoolController::class);
+
+        // Add other admin routes here later...
+    });
+
+
+// --- Breeze Required Authentication Routes ---
+// Loads routes for login, registration, password reset, etc.
+// Ensure the file routes/auth.php exists.
+require __DIR__ . '/auth.php';

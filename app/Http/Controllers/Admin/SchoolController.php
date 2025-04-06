@@ -97,7 +97,10 @@ class SchoolController extends Controller
      * Uses Route Model Binding.
      */
     public function edit(School $school): View
+
     {
+
+
         // Return the edit form view, passing the existing school data
         return view('admin.schools.edit', compact('school'));
     }

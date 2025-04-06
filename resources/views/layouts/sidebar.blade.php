@@ -15,7 +15,7 @@
     <div id="sidebar">
         <ul>
             <h2>Cebu Universities Finders</h2>
-            <li><a href="{{ url('main') }}">Home</a></li>
+            <li><a href="{{ url('/') }}">Home</a></li>
             <li><a href="{{ url('school') }}">Find Universities</a></li>
             <li><a href="#">Find a Course</a></li>
             <li><a href="#">Customized</a></li>

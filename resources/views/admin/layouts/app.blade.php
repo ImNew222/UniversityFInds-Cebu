@@ -67,9 +67,10 @@
 
         .card-header {
             padding: 1rem 1.25rem;
-            background-color: #e9ecef;
+            background-color: #EDEEF0FF;
             border-bottom: 1px solid #dee2e6;
             font-weight: 600;
+            color: rgb(22, 22, 22);
         }
 
         .card-body {

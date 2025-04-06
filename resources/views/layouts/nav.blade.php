@@ -18,7 +18,7 @@
     @vite('resources/css/school.css')
     @vite('resources/css/nav.css')
     @vite('resources/js/nav.js')
-    @vite('resources/css/style.css')
+   
     
 
 </head>

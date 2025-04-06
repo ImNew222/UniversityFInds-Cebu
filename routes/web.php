@@ -25,7 +25,7 @@ use App\Http\Controllers\Admin\UserController as AdminUserController;
 
 // Root route - Redirects to the public school list (kept the first definition)
 Route::get('/', function () {
-    return redirect()->route('schools.index');
+    return view('main');
 })->name('main');
 
 // Other static public pages (if needed)
@@ -36,6 +36,11 @@ Route::get('univ', function () {
 Route::get('final', function () {
     return view('final');
 });
+
+Route::get('school', function () {
+    return view('school');
+})->name('school');
+
 // Route::get('/footer', function () { return view('layouts.footer'); }); // Usually not needed
 
 // Other public controller routes (if needed)

@@ -34,9 +34,10 @@
            </div>
            <div class="col col3">
                <p>Services</p>
-               <p>Products</p>
+               <p>Testing</p>
                <p>Join our team</p>
-               <p>Partner with us</p>
+               <a href="{{ route('login') }}""><p>Admin | Login</p></a>
+               
            </div>
            <div class="backdrop"></div>
        </footer>

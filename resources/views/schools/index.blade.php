@@ -12,122 +12,86 @@
 
     <title>University Finds - Schools</title>
     {{-- Include your Vite CSS/JS assets --}}
-    @vite(['resources/css/nav.css', /* 'resources/js/works.js', <- Keep if needed */ 'resources/css/school.css', 'resources/css/button.css', 'resources/css/filter.css', /* 'resources/js/filter.js' <- Keep if needed*/ 'resources/css/header.css'])
+    @vite(['resources/css/filter2.css', 'resources/css/nav.css', /* 'resources/js/works.js', <- Keep if needed */ 'resources/css/school.css', 'resources/css/button.css', 'resources/css/filter.css', /* 'resources/js/filter.js' <- Keep if needed*/ 'resources/css/header.css'])
 
-    {{-- Add specific styles for filtering if needed --}}
-    <style>
-        /* Basic styling for filter form */
-        .filter-form {
-            margin-bottom: 20px;
-            padding: 15px;
-            background-color: #f8f9fa;
-            border-radius: 5px;
-            display: flex;
-            /* Use flexbox for alignment */
-            align-items: center;
-            /* Vertically align items */
-            gap: 15px;
-            /* Add space between elements */
-            flex-wrap: wrap;
-            /* Allow items to wrap on smaller screens */
-        }
+    {{-- resources/views/schools/index.blade.php --}}
+    {{-- ... other head content ... --}}
 
-        .filter-form .search-container {
-            /* Reuse existing search styling if desired */
-            flex-grow: 1;
-            /* Allow search bar to take available space */
-            position: relative;
-            /* For icon positioning */
-        }
-
-        .filter-form .search-icon {
-            position: absolute;
-            left: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #aaa;
-        }
-
-        .filter-form .search-bar {
-            padding-left: 30px;
-            /* Space for icon */
-            width: 100%;
-            /* Make input fill container */
-            box-sizing: border-box;
-            /* Include padding in width */
-        }
-
-        .filter-group {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .filter-group label {
-            cursor: pointer;
-        }
-    </style>
-</head>
 
 <body>
-    {{-- Include Header --}}
-    @include('layouts.header') {{-- Assuming you have layouts/header.blade.php --}}
+    @include('layouts.header')
 
     <div class="parent">
-        {{-- Div 1 & 2 as needed --}}
         <div class="div1"></div>
         <div class="div2"></div>
 
-        {{-- Filter and Search Form --}}
-        <form action="{{ route('schools.index') }}" method="GET" class="filter-form">
-            {{-- Search Bar --}}
-            <div class="search-container">
-                <i class="fa fa-search search-icon"></i>
-                {{-- Use name="search" for controller --}}
-                <input type="text" class="search-bar" name="search" placeholder="Search Schools..."
-                    value="{{ request('search') }}">
-            </div>
+        {{-- START: New Filter Container --}}
+        <div class="filter-container">
+            <button type="button" id="filter-toggle-btn" class="filter-toggle-button" aria-expanded="false"
+                aria-controls="filter-content-area">
+            </button>
 
-            {{-- Filters --}}
-            <div class="filter-group">
-                <span>Filter by Type:</span>
-                <label>
-                    {{-- Use name="filter_public" --}}
-                    <input type="checkbox" name="filter_public" id="filter-public"
-                        {{ request('filter_public') ? 'checked' : '' }} onchange="this.form.submit()"> Public
-                </label>
-                <label>
-                    {{-- Use name="filter_private" --}}
-                    <input type="checkbox" name="filter_private" id="filter-private"
-                        {{ request('filter_private') ? 'checked' : '' }} onchange="this.form.submit()"> Private
-                </label>
-            </div>
+            <div id="filter-content-area" class="filter-content">
+                {{-- MOVE YOUR ORIGINAL FORM INSIDE THIS DIV --}}
+                <form class="filter-form" action="{{ route('schools.index') }}" method="GET">
+                    {{-- Search Bar --}}
+                    <div class="search-container">
+                        <span class="search-icon">
+                            {{-- Using Font Awesome icon you included --}}
+                            {{-- }} <i class="fa fa-search"></i>
+                            {{-- Or keep the SVG if you prefer --}}
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                                width="18" height="18">
+                                <path fill-rule="evenodd"
+                                    d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </span>
+                        <input type="text" class="search-bar" name="search" placeholder="   Search Schools..."
+                            value="{{ request('search') }}">
+                    </div>
 
-            {{-- Sorting --}}
-            <div class="filter-group">
-                <label for="sort">Sort by:</label>
-                <select name="sort" id="sort" onchange="this.form.submit()">
-                    <option value="name" {{ request('sort', 'name') == 'name' ? 'selected' : '' }}>Name</option>
-                    <option value="created_at" {{ request('sort') == 'created_at' ? 'selected' : '' }}>Date Added
-                    </option>
-                    {{-- Add other sort options if needed --}}
-                </select>
-                <select name="direction" id="direction" onchange="this.form.submit()">
-                    <option value="asc" {{ request('direction', 'asc') == 'asc' ? 'selected' : '' }}>Ascending
-                    </option>
-                    <option value="desc" {{ request('direction') == 'desc' ? 'selected' : '' }}>Descending</option>
-                </select>
-            </div>
+                    {{-- Filters --}}
+                    <div class="filter-group">
+                        <span>Filter by Type:</span>
+                        <label>
+                            <input type="checkbox" name="filter_public" id="filter-public"
+                                {{ request('filter_public') ? 'checked' : '' }} onchange="this.form.submit()"> Public
+                        </label>
 
-            {{-- Hidden submit button if needed, or rely on onchange --}}
-            {{-- <button type="submit">Apply Filters</button> --}}
-        </form>
+                    </div>
+
+                    {{-- Sorting --}}
+                    <div class="filter-group">
+                        <label for="sort">Sort by:</label>
+                        <select name="sort" id="sort" class="filter-select" onchange="this.form.submit()">
+                            <option value="name" {{ request('sort', 'name') == 'name' ? 'selected' : '' }}>Name
+                            </option>
+                            <option value="created_at" {{ request('sort') == 'created_at' ? 'selected' : '' }}>Date
+                                Added</option>
+                            {{-- Add other sort options if needed --}}
+                        </select>
+                        <select name="direction" id="direction" class="filter-select" onchange="this.form.submit()">
+                            <option value="asc" {{ request('direction', 'asc') == 'asc' ? 'selected' : '' }}>
+                                Ascending</option>
+                            <option value="desc" {{ request('direction') == 'desc' ? 'selected' : '' }}>Descending
+                            </option>
+                        </select>
+                    </div>
+
+                    {{-- You might want an explicit apply button now since filters are hidden initially --}}
+                    {{-- Remove onchange="this.form.submit()" from inputs/selects if you add this button --}}
+                    {{-- <button type="submit" class="filter-submit-button">Apply Filters</button> --}}
+                </form>
+                {{-- END OF ORIGINAL FORM --}}
+            </div>
+        </div>
+        {{-- END: New Filter Container --}}
 
 
         {{-- Dynamic School Listing --}}
         @forelse ($schools as $school)
-            {{-- Assign a unique class or ID if needed, e.g., based on $loop->iteration or school ID --}}
-            {{-- Use the school's type for the data-type attribute --}}
+            {{-- ... your existing school loop ... --}}
             <div class="div{{ $loop->iteration + 3 }}" data-type="{{ $school->type }}"> {{-- Adjust index dynamically --}}
                 <div class="containerdan">
                     <div class="left-box">
@@ -147,7 +111,8 @@
                         </div>
                         <div class="bar">
                             {{-- Display school address --}}
-                            <p><i class="fa-solid fa-location-dot location-icon"></i> {{ $school->address }}</p>
+                            <p><i class="fa-solid fa-location-dot location-icon"></i>
+                                {{ $school->address }}</p>
                         </div>
                         <div class="small-boxes">
                             <div class="small-box">
@@ -172,25 +137,22 @@
                 </div>
             </div>
         @empty
-            {{-- Message shown if no schools match the filters/search --}}
+            {{-- ... your empty message ... --}}
             <div style="text-align: center; padding: 50px; font-size: 1.2em; color: #666;">
                 <p>No schools found matching your criteria.</p>
             </div>
         @endforelse
 
-        {{-- Add other divs like div8, div9 (sidebar) if they are static --}}
-        <div class="div8"> {{-- Or make dynamic if needed --}}</div>
+        {{-- Other divs like div8, div9 --}}
+        <div class="div8"></div>
         <div class="div9">
-            @include('layouts.sidebar') {{-- Assuming you have layouts/sidebar.blade.php --}}
+            @include('layouts.sidebar')
         </div>
 
     </div> {{-- End Parent --}}
 
-    @include('layouts.footer') {{-- Assuming you have layouts/footer.blade.php --}}
+    @include('layouts.footer')
 
-    {{-- Keep your JS scripts if they handle animations or non-data related interactions --}}
-    {{-- @vite('resources/js/filter.js') --}} {{-- You might need to adapt this JS or remove if using form submission --}}
-    {{-- @vite('resources/js/works.js') --}}
 
 </body>
 

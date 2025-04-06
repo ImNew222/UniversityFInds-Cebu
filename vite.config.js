@@ -1,10 +1,56 @@
-import { defineConfig } from 'vite';
-import laravel from 'laravel-vite-plugin';
+import { defineConfig } from "vite";
+import laravel from "laravel-vite-plugin";
 
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [
+               
+                "resources/css/nav.css",
+                "resources/css/school.css",
+                "resources/js/univfilt.js",
+                "resources/js/filter.js",
+                "resources/js/nav.js",
+                "resources/js/univ.js",
+                "resources/css/containerMap.css",
+                "resources/css/box.css",
+                "resources/css/map.css",
+                "resources/css/sidebar.css",
+                "resources/js/univ.js",
+                "resources/css/header.css",
+                "resources/css/quest.css",
+                "resources/css/nav.css",
+                "resources/js/works.js",
+                "resources/css/school.css",
+                "resources/css/button.css",
+                "resources/css/filter.css",
+                "resources/js/filter.js",
+                "resources/css/header.css",
+                "resources/css/header.css",
+                "resources/css/map.css",
+                "resources/js/button.js",
+                "resources/css/info.css",
+                "resources/css/info-tabs.css",
+                "resources/css/buttonup.css",
+                "resources/css/mapsinfo.css",
+                "resources/js/infomaps.js",
+                "resources/css/main.css",
+                "resources/css/box.css",
+                "resources/css/buttonup.css",
+                "resources/css/header.css",
+                "resources/css/map.css",
+                "resources/js/button.js" /* Keep if needed */,
+                "resources/css/info.css",
+                "resources/css/info-tabs.css",
+                "resources/css/buttonup.css",
+                "resources/css/mapsinfo.css",
+                "resources/css/nav.css",
+                "resources/css/filter2.css",
+                "resources/css/preloader.css",
+                "resources/css/scrollmagic.css",
+                "resources/js/scrollmagic.js",
+
+            ],
             refresh: true,
         }),
     ],

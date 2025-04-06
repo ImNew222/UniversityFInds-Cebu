@@ -34,9 +34,9 @@
                         <div class="card-body">
                             <h5 class="card-title" style="font-size: 2rem;">{{ \App\Models\School::count() }}</h5>
                             {{-- You can keep the link inside the card too if you like --}}
-                            {{-- <p class="card-text">Manage all registered schools.</p>
+                            <p class="card-text">Manage all registered schools.</p>
                             <a href="{{ route('admin.schools.index') }}"
-                                style="color: white; text-decoration: underline;">View Schools &rarr;</a> --}}
+                                style="color: white; text-decoration: underline;">View Schools &rarr;</a>
                         </div>
                     </div>
                 </div>

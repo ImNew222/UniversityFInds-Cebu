@@ -2,11 +2,20 @@
 <html lang="en">
 
 <head>
+    <script src="https://unpkg.com/lenis@1.2.3/dist/lenis.min.js"></script> 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Main Pages</title>
-    @vite(['resources/css/main.css', 'resources/css/box.css', 'resources/css/buttonup.css'])
+    @vite(['resources/js/scrollmagin.js','resources/css/main.css', 'resources/css/box.css', 'resources/css/buttonup.css', 'resources/css/preloader.css'])
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/plugins/animation.gsap.min.js"></script>
+
+{{-- Optional: For debugging ScrollMagic scenes visually --}}
+{{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/plugins/debug.addIndicators.min.js"></script> --}}
 
     <style>
         .background {
@@ -17,6 +26,9 @@
 </head>
 
 <body>
+
+
+
     <a id="button"></a>
     <div class="parent">
         <div class="div1">
@@ -144,7 +156,7 @@
             </script>
 
         </div>
-        <div class="div2">
+        <div class="div2" id="feature-boxes">
             <div class="background">
                 <div class="overlay"></div>
                 <div class="content">
@@ -162,7 +174,7 @@
         </div>
     </div>
 
-    <div class="container_div">
+    <div class="container_div" id="feature-boxes">
         <a href="{{ route('univ') }}">
             <div class="box">
                 <div class="icon">
@@ -183,7 +195,7 @@
 
             </div>
         </div>
-        <div class="box">
+        <div class="box" >
             <div class="box">
                 <div class="icon">
                     <img src="{{ asset('imgs/assessment-icon.png') }}" alt="Location Icon">

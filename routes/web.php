@@ -37,6 +37,10 @@ Route::get('final', function () {
     return view('final');
 });
 
+Route::get('about', function () {
+    return view('about');
+})->name('about');
+
 Route::get('school', function () {
     return view('school');
 })->name('school');

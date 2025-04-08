@@ -1,4 +1,7 @@
 /* Sidebar Styles */
+
+
+
 #sidebar {
     z-index: 999;
     width: 250px;
@@ -64,17 +67,22 @@
 
 #sidebar a {
     display: block;
-    background-color: #c0c0ac;
+    background-color: #C0C0AC;
     padding: 10px;
     text-decoration: none;
     color: #333;
     border-radius: 5px;
     text-align: center;
     font-size: 15px;
+    font-family:  "Kanit", sans-serif;
+    border: 1px solid rgb(48, 46, 46);
+    transition: transform 0.4s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease;
 }
 
 #sidebar a:hover {
-    background-color: #bbb;
+    background-color: #84846F;
+    color: white;
+    border: 2px solid rgb(211, 211, 211);
 }
 
 /* Hamburger Button */

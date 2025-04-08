@@ -1,0 +1,362 @@
+/* ================================== */
+/* Team Circles Styling               */
+/* ================================== */
+
+.team-circles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+    /* Circles are always visible now */
+    /* No opacity/visibility/hidden class needed here anymore */
+  }
+  
+  .team-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 5px 10px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .team-circle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .team-circle.selected {
+    border-color: #4a5568;
+    transform: scale(1.1);
+  }
+  
+  /* ================================== */
+  /* Single Detail Card Placeholder     */
+  /* ================================== */
+  
+  .team-detail-card { /* Targets #team-member-detail-placeholder */
+    /* --- Initial Hidden State --- */
+    position: relative;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* Prevent interaction when hidden */
+    height: 0; /* Start with zero height */
+    overflow: hidden; /* Hide content when height is 0 */
+    transform: scale(0.95);
+  
+    /* --- Appearance & Layout --- */
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #395153;
+    color: #ffffff;
+    padding: 0 25px; /* Start with 0 vertical padding */
+    border-radius: 15px;
+  
+    /* --- Sizing & Positioning --- */
+    margin-top: 20px; /* Keep space below circles */
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 900px;
+    width: 90%;
+    box-sizing: border-box; /* Include padding in width/height */
+  
+    /* --- Transitions --- */
+    /* Define ALL transitions here */
+    transition: opacity 0.4s ease-in-out,
+                visibility 0s linear 0.4s, /* Delay visibility change when hiding */
+                height 0.4s ease-in-out,     /* Animate height */
+                padding 0.4s ease-in-out,  /* Animate padding */
+                /* Add transform/box-shadow if using hover on card */
+                transform 0.4s ease-in-out, box-shadow 0.3s ease; 
+  }
+  
+  /* The .active class makes the placeholder visible */
+  .team-detail-card.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1); 
+    height: auto; /* Adjust to content height - OR set a fixed height e.g., 140px */
+    min-height: 140px; /* Ensure minimum height based on image/text */
+    padding: 30px; /* Apply normal padding */
+    /* Corrected transition for becoming active */
+    transition: opacity 0.4s ease-in-out,
+    visibility 0s linear 0s, /* Visible immediately */
+    transform 0.4s ease-in-out;
+  }
+  
+  /* Optional: Hover effect for the card itself */
+  .team-detail-card.active:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); 
+  }
+
+  .close-detail-btn {
+    position: absolute; /* Position relative to the card */
+    top: 10px;         /* Adjust spacing from top */
+    right: 15px;        /* Adjust spacing from right */
+    background: none;   /* No background */
+    border: none;       /* No border */
+    font-size: 2.5rem;  /* Make the '×' larger */
+    font-weight: bold;
+    color: #ffffff;     /* White color (or adjust) */
+    cursor: pointer;    /* Indicate it's clickable */
+    line-height: 1;     /* Prevent extra vertical space */
+    padding: 0 5px;     /* Add a little horizontal padding */
+    opacity: 0.7;       /* Slightly transparent */
+    transition: opacity 0.2s ease;
+}
+
+.close-detail-btn:hover {
+    opacity: 1; /* Fully opaque on hover */
+}
+  
+  /* ================================== */
+  /* Elements INSIDE the Detail Card    */
+  /* ================================== */
+  
+  /* Image inside the detail card (#detail-img) */
+  .team-detail-card .detail-img {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e0e0e0;
+    flex-shrink: 0;
+    transition: transform 0.3s ease; /* Transition for hover */
+  }
+  /* --- Image Hover Effect --- */
+  .team-detail-card .detail-img:hover {
+    transform: scale(1.15);
+  }
+  
+  /* Container for the name and description text */
+  .team-detail-card .detail-info {
+    text-align: left;
+  }
+  
+  /* Name inside the detail card (#detail-name) */
+  .team-detail-card .detail-info h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 2em;
+    color: #ffffff;
+    font-weight: bold;
+    transition: color 0.2s ease; /* Transition for hover */
+  }
+  /* --- Name Hover Effect --- */
+  .team-detail-card .detail-info h3:hover {
+    color: #4989dd;
+  }
+  
+  /* Description inside the detail card (#detail-description) */
+  .team-detail-card .detail-info p {
+    margin: 0;
+    font-size: 1em;
+    color: #cccccc;
+    line-height: 1.5;
+  }
+
+
+  /*information about-us */
+
+  .our-story-section {
+    /* --- Background Image --- */
+    /* !!! IMPORTANT: Replace with the correct path to YOUR background image !!! */
+    background-image: url('/imgs/about-bg.png');
+    background-size: cover; /* Cover the entire section */
+    background-position: center center; /* Center the image */
+    background-repeat: no-repeat;
+  
+    /* --- Spacing --- */
+    padding: 60px 20px; /* Adjust top/bottom and left/right padding as needed */
+    margin-bottom: 20px; /* Space below this section */
+    margin-top: 40px;
+    /* --- Optional: Centering the whole section on the page --- */
+    /* If you want the section itself to have a max width and be centered */
+     max-width: 900px;  /* Example max width */
+     margin-left: auto; 
+     margin-right: auto; 
+  }
+  
+  .story-content {
+    /* --- Centering the text content --- */
+    text-align: left; /* Center align the heading and paragraphs */
+  
+    /* --- Limiting text width and centering the block --- */
+    max-width: 900px; /* Adjust max width of the text block */
+    margin-left: auto; /* Center the text block within the section */
+    margin-right: auto; /* Center the text block within the section */
+  
+    /* --- Text Color --- */
+    color: #ffffff; /* White text (adjust if needed) */
+  
+    /* --- Background overlay for readability (Optional) --- */
+    /* Adds a subtle dark overlay behind the text if needed */
+    /* background-color: rgba(0, 0, 0, 0.3); */ /* Example: semi-transparent black */
+    /* padding: 30px; */ /* Add padding if using background overlay */
+    /* border-radius: 10px; */ /* Optional rounded corners for overlay */
+  }
+  
+  .story-content h2 {
+    margin-left: 0.5em;
+    font-size: 2.8em; /* Adjust heading size */
+    font-weight: bold;
+    text-transform: uppercase; /* Make text uppercase like the image */
+    margin-bottom: 25px; /* Space below heading */
+    color: #ffffff; /* Ensure heading is white */
+  }
+  
+  .story-content p {
+    margin-left: 2em;
+    font-size: 1.1em; /* Adjust paragraph size */
+    line-height: 1; /* Adjust line spacing for readability */
+    margin-bottom: 15px; /* Space between paragraphs */
+    color: #f0f0f0; /* Slightly off-white for paragraphs (adjust) */
+  }
+  
+  /* Style for the last paragraph to remove extra bottom margin */
+  .story-content p:last-child {
+    margin-bottom: 0;
+  }
+
+
+  
+/* ================================== */
+/* General Content Section Styling    */
+/* ================================== */
+.content-section {
+    padding: 40px 20px; /* Vertical and horizontal padding */
+    max-width: 800px;   /* Max width of the content block */
+    margin-left: auto;  /* Center the section block */
+    margin-right: auto; /* Center the section block */
+    margin-bottom: 20px; /* Space below each section */
+  }
+  
+  /* Common style for the main headings in these sections */
+  .content-section h2 {
+    text-align: center; /* Center the heading text */
+    font-size: 1.9em;   /* Adjust size as needed */
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #333; /* Adjust text color (e.g., dark gray) */
+    margin-bottom: 10px; /* Space below the heading */
+  }
+  
+  /* Specific styling for the "Meet Our Team" heading if needed */
+  /* (Adjust font, weight, color if different from the "About" heading) */
+  .team-intro-section h2 {
+    font-size: 2.5em; 
+     font-family: 'DifferentFont', sans-serif; 
+     /* color: #000; */
+     font-weight: 900; /* Make it bolder perhaps */
+  }
+  
+  
+  /* ================================== */
+  /* About Section Specific Styles      */
+  /* ================================== */
+  .about-section p {
+    text-align: left; /* Left-align the paragraph */
+    font-size: 1.1em; /* Adjust paragraph text size */
+    line-height: 1.7; /* Adjust line spacing */
+    color: #555; /* Adjust text color (e.g., slightly lighter gray) */
+  }
+
+/* ================================== */
+/* Mission / Vision / Goal Section    */
+/* ================================== */
+
+.mvg-section {
+    padding: 40px 15px; /* Padding around the whole section */
+     
+  }
+  
+  .mvg-container {
+    display: flex;         /* Enable Flexbox */
+    flex-wrap: wrap;       /* Allow items to wrap to the next line */
+    justify-content: center; /* Center items horizontally (especially the GOAL box when it's alone on a line) */
+    gap: 25px;             /* Space between the boxes */
+    max-width: 800px;     /* Max width of the container holding the boxes */
+    margin: 0 auto;        /* Center the container itself on the page */
+    margin-top:6rem;
+  }
+  
+  .mvg-box {
+    background-color: #A0A083;
+    color: #333;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    box-sizing: border-box;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 100%;
+    max-width: 480px;
+    /* Add transform and box-shadow to transition */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* --- Add this rule for the hover effect --- */
+.mvg-box:hover {
+  transform: translateY(-8px); /* Lift the box slightly */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Increase the shadow */
+  /* You could also change the background slightly */
+  /* background-color: #CAC0B6; */
+}
+
+  .mvg-box h3 {
+    font-size: 2.1em;    /* Adjust heading size */
+    font-weight: bold;   /* Or use a specific bolder weight like 700, 900 */
+    text-transform: uppercase;
+    margin-top: 0;
+    margin-bottom: 15px;
+    letter-spacing: 1px; /* Slight letter spacing for headings */
+    /* Consider a specific font-family if you have one for headings */
+    font-family: 'YourHeadingFont', sans-serif; 
+  }
+  
+  .mvg-box p {
+    font-size: 1em;      /* Adjust text size */
+    line-height: 1.6;
+    margin-bottom: 0; /* No margin needed on the paragraph itself */
+    color: #333;    /* Slightly off-white */
+  }
+  
+  
+  /* --- Responsive Layout for Wider Screens --- */
+  /* Adjust min-width breakpoint as needed (e.g., 768px, 992px) */
+  @media (min-width: 768px) {
+    .mvg-box {
+      /* Allow boxes to take up roughly half the width */
+      /* calc(50% - half the gap value) */
+      flex-basis: calc(50% - 15px);
+      /* Ensure goal box doesn't shrink too much if needed */
+       max-width: 550px; /* Slightly larger max-width maybe */
+    }
+  
+    /* Specifically target the goal box if you want it centered below */
+    /* On many screens, justify-content: center on the container handles this automatically */
+    /* If you need more control: */
+    
+    .goal-box {
+       flex-basis: 100%; 
+       max-width: 600px; 
+    }
+    
+  }
+  
+  /* Optional: Further adjustments for very large screens if needed */
+  /*
+  @media (min-width: 1200px) {
+    .mvg-box {
+       // Maybe allow three columns?
+       // flex-basis: calc(33.333% - 20px); // Example: 3 columns
+    }
+  }
+  */
+  

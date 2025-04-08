@@ -82,7 +82,7 @@
                                 </ul>
                             -->
                             </li>
-                            <li><a href="#">About</a></li>
+                            <li><a href="{{ url('about') }}">About</a></li>
 
                         </ul>
                     </div>

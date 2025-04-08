@@ -48,7 +48,8 @@ export default defineConfig({
                 "resources/css/filter2.css",
                 "resources/css/preloader.css",
                 "resources/css/scrollmagic.css",
-                "resources/js/scrollmagic.js",
+                "resources/css/about.css",
+                    "resources/js/about.js",
 
             ],
             refresh: true,

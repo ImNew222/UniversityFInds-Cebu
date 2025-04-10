@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'mapbox' => [
+        'secret' => env('MAPBOX_SECRET'), // Reads MAPBOX_SECRET from .env
+    ],
+
 ];

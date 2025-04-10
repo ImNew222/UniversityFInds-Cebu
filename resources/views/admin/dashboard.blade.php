@@ -118,4 +118,5 @@
 
         /* Space between icon and text */
     </style>
+    @include('layouts.button')
 @endsection

@@ -5,7 +5,6 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
-               
                 "resources/css/nav.css",
                 "resources/css/school.css",
                 "resources/js/univfilt.js",
@@ -49,8 +48,8 @@ export default defineConfig({
                 "resources/css/preloader.css",
                 "resources/css/scrollmagic.css",
                 "resources/css/about.css",
-                    "resources/js/about.js",
-
+                "resources/js/about.js",
+                "resources/css/rec.css",
             ],
             refresh: true,
         }),

@@ -265,7 +265,7 @@
         </div>
 
     </div>
-
+    @include('layouts.button')
     @include('layouts.footer')
 </body>
 

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     @vite(['resources/css/sidebar.css'])
+    @vite(['resources/css/header.css', 'resources/css/map.css', 'resources/js/button.js', 'resources/css/info.css', 'resources/css/info-tabs.css', 'resources/css/buttonup.css', 'resources/css/mapsinfo.css', 'resources/js/infomaps.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -13,6 +14,8 @@
 </head>
 
 <body>
+    @include('layouts.button')
+
     <button id="menu-toggle">&#9776;</button>
 
     <!-- Sidebar -->
@@ -22,7 +25,7 @@
             <li><a href="{{ url('/') }}">Home</a></li>
             <li><a href="{{ url('school') }}">Find Universities</a></li>
             <li><a href="#">Find a Course</a></li>
-            <li><a href="#">Customized</a></li>
+            <li><a href="{{ route('recommendations.show') }}">Customized</a></li>
         </ul>
 
         <ul>

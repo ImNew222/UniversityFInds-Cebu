@@ -49,7 +49,7 @@
 
 
     @include('layouts.sidebar')
-
+    @include('layouts.button')
     <div id="searchContainer">
         <input type="text" id="searchBar" placeholder="Search for a school...">
         <button id="clearSearch">✖</button>

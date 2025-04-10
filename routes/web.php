@@ -5,9 +5,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SchoolController; // For public /schools and /schools/{slug}
 use App\Http\Controllers\SchoolListController; // For /rizwoods, /cts, /cec (if still needed)
 use App\Http\Controllers\UniversityController; // If needed
-
+use App\Http\Controllers\RecommendationController; // Assuming you create this controller
 // Breeze Profile Controller
 use App\Http\Controllers\ProfileController;
+
+
 
 // Admin Controllers (Imported with aliases where specified)
 use App\Http\Controllers\Admin\SchoolController as AdminSchoolController;
@@ -93,5 +95,22 @@ Route::middleware('auth')->group(function () {
 });
 
 
+
+
+     Route::middleware('web')->group(function () { // <-- Add this wrapper
+        Route::get('/recommendations', [RecommendationController::class, 'showForm'])->name('recommendations.show');
+        Route::get('/recommendations/fetch', [RecommendationController::class, 'fetchRecommendations'])->name('recommendations.fetch');
+    }); // <-- Add closing brace and semicolon
+// We likely don't need the /schools/find route anymore for this specific workflow
+// Route::get('/schools/find', ...)->name('schools.find'); // Can be commented out or removed if unused
+
 // --- Breeze Authentication Routes (Login, Register, etc.) ---
 require __DIR__ . '/auth.php';
+
+
+
+
+// FLASK API
+
+// Route to initially display the skill selection form/page
+// 1. Route to display the initial skill selection form

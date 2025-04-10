@@ -10,15 +10,14 @@
 </head>
 
 <body>
+    @include('layouts.button')
     @include('layouts.header')
 
     <section class="our-story-section">
         <div class="story-content">
             <h2>OUR STORY</h2>
             {{-- Replace placeholder text with your actual story content --}}
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Explicabo officia necessitatibus magnam
-                accusamus laborum esse exercitationem commodi. Quis quisquam reiciendis dolorum ad facere, provident sit
-                tenetur aperiam nulla facilis pariatur.</p>
+            <p>-----</p>
         </div>
     </section>
 
@@ -71,8 +70,8 @@
             data-img-src="{{ asset('imgs/junel.png') }}" data-name="Abelgas, Junel" data-role="SYSTEM ANALYST"
             data-description="I’m the bridge between problems and solutions. I analyze processes, identify requirements, and help shape the structure of our system to make sure everything functions logically and efficiently.">
 
-        <img src="{{ asset('imgs/james.png') }}" alt="Alinghawa, Mike S." class="team-circle"
-            data-img-src=" {{ asset('imgs/james.png') }}" data-name="Alinghawa, Mike S." data-role="BACKEND DEVELOPER"
+        <img src="{{ asset('imgs/mike.png') }}" alt="Alinghawa, Mike S." class="team-circle"
+            data-img-src=" {{ asset('imgs/mike.png') }}" data-name="Alinghawa, Mike S." data-role="BACKEND DEVELOPER"
             data-description="I work behind the scenes to make the system run smoothly. From servers to databases and logic – I build the core functionality that powers the entire experience, ensuring it’s fast, secure, and reliable.">
 
         <img src="{{ asset('imgs/aldwin.png') }}" alt="Tumulak, Aldwin" class="team-circle"

@@ -184,17 +184,19 @@
                 <p><a href="#">Find universities near you</a></p>
             </div>
         </a>
-        <div class="box">
+
+
+        <a href="{{ route('recommendations.show') }}">
             <div class="box">
                 <div class="icon">
                     <img src="{{ asset('imgs/skill-icon.png') }}" alt="Location Icon">
                 </div>
                 <h3>Skill-Based Recommendations</h3>
-                <p><a href="#">Get personalized course suggestions</a></p>
-
-
+                <p><a href="{{ route('recommendations.show') }}">
+                    Get personalized course suggestions</a></p>
             </div>
-        </div>
+        </a>
+
         <div class="box" >
             <div class="box">
                 <div class="icon">
@@ -209,7 +211,7 @@
     </div>
 
     @include('layouts.footer')
-
+    @include('layouts.button')
 
 </body>
 

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 06, 2025 at 07:05 PM
+-- Generation Time: Apr 10, 2025 at 07:27 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,118 @@ SET time_zone = "+00:00";
 --
 -- Database: `university_finds`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `academic_programs`
+--
+
+CREATE TABLE `academic_programs` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `academic_programs`
+--
+
+INSERT INTO `academic_programs` (`id`, `name`, `description`, `created_at`, `updated_at`) VALUES
+(1, 'BS Computer Science', 'Focuses on algorithms, computation theory, software development, and system architecture. Ideal for backend, AI, or research roles.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(2, 'BS Information Technology', 'Blends coding with system administration, networking, and business applications. Prepares for IT support, system admin, web/app development roles.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(3, 'BS Computer Engineering', 'Combines computer science with electrical engineering, focusing on hardware design, embedded systems, and hardware-software integration.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(4, 'BS Nursing', 'Develops clinical skills, patient communication, and medical knowledge required for providing direct patient care in various healthcare settings.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(5, 'BS Business Administration', 'Provides a broad foundation in management, finance, marketing, and operations for careers in various business sectors.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(6, 'BA Communication', 'Focuses on media studies, public relations, writing, and interpersonal communication for careers in media, marketing, and corporate communications.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(7, 'Bachelor of Multimedia Arts', 'Perfect for visual and creative minds who enjoy design, animation, web interaction, and crafting user experiences across digital platforms.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(8, 'BS Civil Engineering', 'Applies physics and materials science principles to design, construct, and maintain infrastructure projects like buildings, roads, and bridges.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(9, 'BS Electronics Engineering', 'Deals with electronic circuits, devices, and systems. Essential for careers in telecommunications, electronics design, and automation.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(10, 'BS Accountancy', 'Prepares students for careers in public accounting, auditing, taxation, and financial management.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(11, 'BS Psychology', 'Studies human behavior and mental processes, preparing for roles in counseling, HR, research, or further clinical studies.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(12, 'BS Hospitality Management', 'Focuses on operations, management, and service within the hotel, restaurant, and tourism industries.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(13, 'BS Tourism Management', 'Covers tourism development, marketing, and management for careers in travel agencies, airlines, and tourism planning.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(14, 'Bachelor of Elementary Education', 'Prepares future teachers with pedagogical skills, classroom management techniques, and subject matter knowledge for elementary education.', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(15, 'Bachelor of Secondary Education', 'Prepares future teachers for secondary education, often with a major in a specific subject area.', '2025-04-10 08:30:20', '2025-04-10 08:30:20');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `academic_program_skill`
+--
+
+CREATE TABLE `academic_program_skill` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `academic_program_id` bigint(20) UNSIGNED NOT NULL,
+  `skill_id` bigint(20) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `academic_program_skill`
+--
+
+INSERT INTO `academic_program_skill` (`id`, `academic_program_id`, `skill_id`) VALUES
+(1, 1, 1),
+(2, 1, 2),
+(3, 1, 3),
+(4, 1, 4),
+(5, 1, 5),
+(6, 2, 1),
+(8, 2, 4),
+(7, 2, 5),
+(9, 2, 6),
+(10, 2, 7),
+(11, 2, 8),
+(12, 3, 1),
+(14, 3, 3),
+(13, 3, 9),
+(15, 3, 10),
+(16, 4, 11),
+(17, 4, 12),
+(18, 4, 13),
+(19, 4, 14),
+(24, 5, 2),
+(21, 5, 6),
+(20, 5, 7),
+(22, 5, 15),
+(23, 5, 16),
+(29, 6, 6),
+(26, 6, 7),
+(25, 6, 12),
+(27, 6, 15),
+(28, 6, 17),
+(31, 7, 5),
+(33, 7, 6),
+(34, 7, 12),
+(32, 7, 15),
+(30, 7, 18),
+(36, 8, 6),
+(37, 8, 10),
+(35, 8, 19),
+(41, 9, 1),
+(39, 9, 3),
+(38, 9, 9),
+(40, 9, 10),
+(43, 10, 2),
+(42, 10, 7),
+(45, 11, 2),
+(44, 11, 12),
+(49, 12, 7),
+(48, 12, 12),
+(46, 12, 16),
+(47, 12, 20),
+(52, 13, 12),
+(53, 13, 15),
+(50, 13, 16),
+(51, 13, 20),
+(55, 14, 6),
+(56, 14, 7),
+(54, 14, 12),
+(58, 15, 6),
+(59, 15, 7),
+(57, 15, 12);
 
 -- --------------------------------------------------------
 
@@ -113,13 +225,16 @@ CREATE TABLE `migrations` (
 --
 
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
-(1, '2025_04_04_055814_create_schools_table', 1),
-(2, '2025_04_04_055815_create_programs_table', 1),
-(3, '2025_04_04_055815_create_requirements_table', 1),
-(4, '2025_04_04_074449_create_cache_table', 2),
-(5, '0001_01_01_000000_create_users_table', 3),
-(6, '0001_01_01_000002_create_jobs_table', 4),
-(7, '2025_04_04_190042_add_is_admin_to_users_table', 5);
+(1, '0001_01_01_000000_create_users_table', 1),
+(2, '0001_01_01_000002_create_jobs_table', 1),
+(3, '2025_04_04_055814_create_schools_table', 1),
+(4, '2025_04_04_055815_create_programs_table', 1),
+(5, '2025_04_04_055815_create_requirements_table', 1),
+(6, '2025_04_04_074449_create_cache_table', 1),
+(7, '2025_04_04_190042_add_is_admin_to_users_table', 1),
+(8, '2025_04_10_124455_create_skills_table', 1),
+(9, '2025_04_10_124456_create_academic_programs_table', 1),
+(10, '2025_04_10_124457_create_academic_program_skill_table', 1);
 
 -- --------------------------------------------------------
 
@@ -132,14 +247,6 @@ CREATE TABLE `password_reset_tokens` (
   `token` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `password_reset_tokens`
---
-
-INSERT INTO `password_reset_tokens` (`email`, `token`, `created_at`) VALUES
-('alinghawamike@gmail.com', '$2y$12$TluGx5uUeLELFXYZ4gyJyOVLa5m8b74qvur3gczVgk64n4eNQO3qK', '2025-04-06 04:04:03'),
-('mikealinghawa@gmail.com', '$2y$12$69jR4O2bvo6eYrGyNygE5./LVuHYJPrlOTdU.oPjyKuALJfLDfKde', '2025-04-04 10:55:48');
 
 -- --------------------------------------------------------
 
@@ -157,13 +264,6 @@ CREATE TABLE `programs` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `programs`
---
-
-INSERT INTO `programs` (`id`, `school_id`, `name`, `icon_class`, `description`, `created_at`, `updated_at`) VALUES
-(3, 7, 'Crim', 'fa-solid fa-laptop-code', NULL, '2025-04-04 10:17:59', '2025-04-04 10:17:59');
-
 -- --------------------------------------------------------
 
 --
@@ -178,13 +278,6 @@ CREATE TABLE `requirements` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `requirements`
---
-
-INSERT INTO `requirements` (`id`, `school_id`, `name`, `icon_class`, `created_at`, `updated_at`) VALUES
-(3, 7, 'Location testing', 'fa-solid fa-thumbtack', '2025-04-04 10:18:57', '2025-04-04 10:18:57');
 
 -- --------------------------------------------------------
 
@@ -207,14 +300,6 @@ CREATE TABLE `schools` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `schools`
---
-
-INSERT INTO `schools` (`id`, `name`, `slug`, `type`, `logo_path`, `main_image_path`, `address`, `about`, `latitude`, `longitude`, `created_at`, `updated_at`) VALUES
-(7, 'Mike', 'mike', 'private', NULL, NULL, '123', '12312312', NULL, NULL, '2025-04-04 04:51:44', '2025-04-04 04:51:44'),
-(8, 'inayawan elementary school', 'inayawan-elementary-school', 'public', 'schools/w2atEIoK3hCOGCRWvMp19VClMB0DKooZwN7rvR5s.jpg', 'schools/fKUQvL72ExaLbshrA1FTCpV8qFlPebRdvBue0L7c.webp', 'F. Jaca St, Cebu City, 6000 Cebu', 'Inayawan Elementary School, located in Cebu City, Cebu, offers a comprehensive educational experience for students from Kindergarten to Grade Six, including a variety of programs and activities like the Supreme Pupils Government, IES Band, and Drum and Lyre Corps.', 10.2719059, 123.8559614, '2025-04-06 04:15:45', '2025-04-06 04:15:45');
-
 -- --------------------------------------------------------
 
 --
@@ -230,14 +315,46 @@ CREATE TABLE `sessions` (
   `last_activity` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- --------------------------------------------------------
+
 --
--- Dumping data for table `sessions`
+-- Table structure for table `skills`
 --
 
-INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('IeFQvMjDaVOGOtEdoyPEzsKzDX9ReTrE2vp53Bfw', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiVTEwOTdpNU1uRno0UzQ0ODJrTExlellzQ2tQWExFWXA5M2luZnZNMyI7czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czo2MToiaHR0cDovL2xvY2FsaG9zdC9Vbml2ZXJzaXR5X2ZpbmRlcnMvdW5pdi9wdWJsaWMvYWRtaW4vc2Nob29scyI7fXM6OToiX3ByZXZpb3VzIjthOjE6e3M6MzoidXJsIjtzOjYxOiJodHRwOi8vbG9jYWxob3N0L1VuaXZlcnNpdHlfZmluZGVycy91bml2L3B1YmxpYy9hZG1pbi9zY2hvb2xzIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1743791817),
-('t97Tgdu1jlKHKPF1RYM6RyuND3W4fLdOCZGhbWkU', NULL, '::1', 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiYlJJUGZCWUt5eGt2eVRDTWRrTGhkWU01dEFLbHZsNmJjc1ZiMjQwMCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NjA6Imh0dHA6Ly9sb2NhbGhvc3QvVW5pdmVyc2l0eV9maW5kZXJzL3VuaXYvcHVibGljL3NjaG9vbHMvbWlrZSI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1743786292),
-('Wbw8LqEYiSJZprEKl5fdGoEV1bieULZHQvNdQ68X', NULL, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoia09TdWtOVmtIV3Rad0dlamtCZUFidG9ZNENxbUlud2NQS3FEMVJtMyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6ODI6Imh0dHA6Ly9sb2NhbGhvc3QvVW5pdmVyc2l0eV9maW5kZXJzL3VuaXYvcHVibGljL3NjaG9vbHMvaW5heWF3YW4tZWxlbWVudGFyeS1zY2hvb2wiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19', 1743943334);
+CREATE TABLE `skills` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `slug` varchar(255) DEFAULT NULL,
+  `icon_path` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `skills`
+--
+
+INSERT INTO `skills` (`id`, `name`, `slug`, `icon_path`, `created_at`, `updated_at`) VALUES
+(1, 'Programming', 'programming', 'images/icons/programming.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(2, 'Data Analysis', 'data-analysis', 'images/icons/data-analysis.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(3, 'Robotics and Automation', 'robotics-and-automation', 'images/icons/robotics-and-automation.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(4, 'Cybersecurity Basics', 'cybersecurity-basics', 'images/icons/cybersecurity-basics.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(5, 'Web Development', 'web-development', 'images/icons/web-development.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(6, 'Project Management', 'project-management', 'images/icons/project-management.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(7, 'Business Communication', 'business-communication', 'images/icons/business-communication.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(8, 'Networking', 'networking', 'images/icons/networking.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(9, 'Circuit Design', 'circuit-design', 'images/icons/circuit-design.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(10, 'MATLAB or LabVIEW', 'matlab-or-labview', 'images/icons/matlab-or-labview.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(11, 'Patient Care and Assessment Skills', 'patient-care-and-assessment-skills', 'images/icons/patient-care-and-assessment-skills.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(12, 'Communication and Empathy', 'communication-and-empathy', 'images/icons/communication-and-empathy.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(13, 'First Aid and CPR Certification', 'first-aid-and-cpr-certification', 'images/icons/first-aid-and-cpr-certification.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(14, 'Medical Technology Operation', 'medical-technology-operation', 'images/icons/medical-technology-operation.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(15, 'Digital Marketing', 'digital-marketing', 'images/icons/digital-marketing.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(16, 'Customer Service Excellence', 'customer-service-excellence', 'images/icons/customer-service-excellence.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(17, 'Multilingual Communication Skills', 'multilingual-communication-skills', 'images/icons/multilingual-communication-skills.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(18, 'UI/UX Design', 'uiux-design', 'images/icons/uiux-design.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(19, 'Structural Analysis', 'structural-analysis', 'images/icons/structural-analysis.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20'),
+(20, 'Event Management and Planning', 'event-management-and-planning', 'images/icons/event-management-and-planning.png', '2025-04-10 08:30:20', '2025-04-10 08:30:20');
 
 -- --------------------------------------------------------
 
@@ -258,17 +375,23 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `users`
---
-
-INSERT INTO `users` (`id`, `name`, `email`, `is_admin`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Mike123', 'mikealinghawa@gmail.com', 1, NULL, '$2y$12$0b6hcrgEvYI0rjSClzfgDO0oXpdN62WCamZeAEZIGczSqUmSDaFBW', '6rUDC5WrEYuvRbD8WvrAHmHeOlgq65HeQFNXFofwm38MhGmWzyNO55BN7eA0', '2025-04-04 00:02:42', '2025-04-04 00:02:42'),
-(2, 'Mike', 'admin@school.com', 0, NULL, '$2y$12$1Omj84jGBViGaxZaBYc10.ECBro.8L3Mg/N0xN0unb9ephPArRj3q', NULL, '2025-04-04 05:00:18', '2025-04-04 05:00:18'),
-(3, 'Mikegwapo', 'alinghawamike@gmail.com', 1, NULL, '$2y$12$smc0pwrFKsWZVxaGZlFIfutoU3YTMyjyj0SWcaTowbrDkhSE1TfUy', NULL, '2025-04-06 03:57:57', '2025-04-06 03:57:57');
-
---
 -- Indexes for dumped tables
 --
+
+--
+-- Indexes for table `academic_programs`
+--
+ALTER TABLE `academic_programs`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `academic_programs_name_unique` (`name`);
+
+--
+-- Indexes for table `academic_program_skill`
+--
+ALTER TABLE `academic_program_skill`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `academic_program_skill_academic_program_id_skill_id_unique` (`academic_program_id`,`skill_id`),
+  ADD KEY `academic_program_skill_skill_id_foreign` (`skill_id`);
 
 --
 -- Indexes for table `cache`
@@ -344,6 +467,14 @@ ALTER TABLE `sessions`
   ADD KEY `sessions_last_activity_index` (`last_activity`);
 
 --
+-- Indexes for table `skills`
+--
+ALTER TABLE `skills`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `skills_name_unique` (`name`),
+  ADD UNIQUE KEY `skills_slug_unique` (`slug`);
+
+--
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
@@ -353,6 +484,18 @@ ALTER TABLE `users`
 --
 -- AUTO_INCREMENT for dumped tables
 --
+
+--
+-- AUTO_INCREMENT for table `academic_programs`
+--
+ALTER TABLE `academic_programs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- AUTO_INCREMENT for table `academic_program_skill`
+--
+ALTER TABLE `academic_program_skill`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=60;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -370,35 +513,48 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `programs`
 --
 ALTER TABLE `programs`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `requirements`
 --
 ALTER TABLE `requirements`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `schools`
 --
 ALTER TABLE `schools`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `skills`
+--
+ALTER TABLE `skills`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `academic_program_skill`
+--
+ALTER TABLE `academic_program_skill`
+  ADD CONSTRAINT `academic_program_skill_academic_program_id_foreign` FOREIGN KEY (`academic_program_id`) REFERENCES `academic_programs` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `academic_program_skill_skill_id_foreign` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `programs`

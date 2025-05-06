@@ -4,75 +4,49 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany; // Import HasMany
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany; // Make sure HasMany is imported
 
-/**
- * 
- *
- * @property int $id
- * @property string $name
- * @property string $slug
- * @property string $type
- * @property string|null $logo_path
- * @property string|null $main_image_path
- * @property string $address
- * @property string|null $about
- * @property string|null $latitude
- * @property string|null $longitude
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Program> $programs
- * @property-read int|null $programs_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Requirement> $requirements
- * @property-read int|null $requirements_count
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereAbout($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereAddress($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereLatitude($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereLogoPath($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereLongitude($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereMainImagePath($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereSlug($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereType($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|School whereUpdatedAt($value)
- * @mixin \Eloquent
- */
 class School extends Model
 {
     use HasFactory;
 
-    // Allow mass assignment for these fields (useful for admin panel later)
     protected $fillable = [
-        'name',
-        'slug',
-        'type',
-        'logo_path',
-        'main_image_path',
-        'address',
-        'about',
-        'latitude',
-        'longitude',
+        'name', 'slug', 'type', 'logo_path', 'main_image_path',
+        'address', 'about', 'latitude', 'longitude',
     ];
 
     /**
-     * Get the programs for the school.
+     * The academic programs (general catalog) offered by this school,
+     * linked via the academic_program_school pivot table.
      */
-    public function programs(): HasMany // Type hint the return
+    public function academicPrograms(): BelongsToMany
     {
-        return $this->hasMany(Program::class);
+        return $this->belongsToMany(AcademicProgram::class, 'academic_program_school');
+    }
+
+    /**
+     * Get the specific program offerings listed for this school
+     * from the 'programs' table.
+     *
+     * This assumes you have an App\Models\Program model for your 'programs' table.
+     */
+    public function programs(): HasMany // <-- ADD OR CORRECT THIS METHOD
+    {
+        // This defines a one-to-many relationship.
+        // It assumes your 'programs' table has a 'school_id' foreign key.
+        // It also assumes you have a model named 'Program' (App\Models\Program)
+        // for your 'programs' table. If your model has a different name, use that.
+        return $this->hasMany(\App\Models\Program::class);
     }
 
     /**
      * Get the requirements for the school.
+     * This also assumes an App\Models\Requirement model.
      */
-    public function requirements(): HasMany // Type hint the return
+    public function requirements(): HasMany
     {
-        return $this->hasMany(Requirement::class);
+        return $this->hasMany(\App\Models\Requirement::class);
     }
 
     // Optional: For using slug in routes instead of ID

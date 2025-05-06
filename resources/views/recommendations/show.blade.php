@@ -5,10 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Skill Recommendations</title>
-    @vite(['resources/css/rec.css', 'resources/js/recommend.js', 'resources/js/recommend1.js'])
+    @vite(['resources/css/rec.css', 'resources/js/recommend.js', 'resources/js/recommend1.js', 'resources/js/recommend2.js'])
 
     {{-- Include Font Awesome if you use icons --}}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+    <script>
+        const APP_URL = "{{ url('/') }}"; // Laravel's url('/') helper generates the correct base URL
+    </script>
 
 </head>
 
@@ -98,8 +103,8 @@
                     </div>
                 @endif
 
-            
-             
+
+
 
                 {{-- Display Recommendations if present and no error --}}
                 @if (!empty($recommendations) && empty($error))
@@ -124,6 +129,7 @@
                     {{-- 2. Matching Explanation Box --}}
                     {{-- Ensure it has 'info-box' class --}}
                     <div class="info-box matching-explanation">
+
                         <div class="info-icon">
                             {{-- Make sure Font Awesome is loaded for this icon --}}
                             <i class="fas fa-lightbulb"></i>
@@ -139,35 +145,59 @@
                         </div>
                     </div>
 
+           {{-- 3. Skill -> Course -> Why Table (USING STANDARD TABLE STRUCTURE) --}}
+           <div class="results-table-container info-box">
+            {{-- Check if recommendations exist and is an array/iterable --}}
+            @if (!empty($recommendations) && is_iterable($recommendations))
+                <table class="results-table"> {{-- Your existing table class --}}
+                    <thead>
+                        <tr>
+                            <th>Skill(s) You Chose</th>
+                            <th>Recommended Course</th>
+                            <th>Why This Matches</th>
+                        </tr>
+                    </thead>
+                    {{-- Use a specific ID or class for the tbody if needed for JS targeting, --}}
+                    {{-- but targeting buttons inside #results-section should be sufficient. --}}
+                    <tbody id="recommendation-list-body">
+                        @foreach ($recommendations as $rec)
+                            <tr>
+                                {{-- Skill Cell --}}
+                                <td>
+                                    {{ $rec['skills_chosen'] ?? (is_array($selected_skills) ? implode(', ', $selected_skills) : 'N/A') }}
+                                </td>
 
-                    {{-- 3. Skill -> Course -> Why Table --}}
-                    {{-- Add info-box class for consistent background/padding/border --}}
-                    <div class="results-table-container info-box">
-                        @if (is_iterable($recommendations))
-                            <table class="results-table"> {{-- Add specific class if needed --}}
-                                <thead>
-                                    <tr>
-                                        <th>Skill(s) You Chose</th>
-                                        <th>Recommended Course</th>
-                                        <th>Why This Matches</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($recommendations as $rec)
-                                        <tr>
-                                            {{-- Data comes from your Controller --}}
-                                            <td>{{ $rec['skills_chosen'] ?? (is_array($selected_skills) ? implode(', ', $selected_skills) : '') }}
-                                            </td>
-                                            <td><strong>{{ $rec['recommended_course'] ?? 'N/A' }}</strong></td>
-                                            <td>{{ $rec['why'] ?? 'N/A' }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        @else
-                            <p>Could not display recommendations.</p>
-                        @endif
-                    </div>
+                                {{-- Course Cell (Potentially Clickable) --}}
+                                <td>
+                                    {{-- Check if schools data exists and is not empty before creating button --}}
+                                    @if(isset($rec['schools']) && !empty($rec['schools']))
+                                        <button type="button" class="course-link"
+                                                data-course="{{ $rec['recommended_course'] ?? 'N/A' }}"
+                                                {{-- Encode schools array as JSON string --}}
+                                                data-schools="{{ json_encode($rec['schools']) }}">
+                                            <strong>{{ $rec['recommended_course'] ?? 'N/A' }}</strong>
+                                        </button>
+                                    @else
+                                        {{-- Display course name non-clickable if no schools --}}
+                                        <strong>{{ $rec['recommended_course'] ?? 'N/A' }}</strong>
+                                        {{-- Optional: Add a small note if desired --}}
+                                        {{-- <small class="text-muted d-block">(No schools listed)</small> --}}
+                                    @endif
+                                </td>
+
+                                {{-- Description Cell --}}
+                                <td>
+                                    {{ $rec['why'] ?? 'N/A' }}
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                {{-- Message if no recommendations or data is not iterable --}}
+                <p>No recommendations available based on your selection, or the data format is incorrect.</p>
+            @endif
+        </div>
 
                     {{-- 4. Guidance Box --}}
                     <div class="guidance-box">
@@ -294,7 +324,40 @@
             {{-- <i class="fas fa-spinner fa-spin fa-3x"></i> --}}
             <div class="spinner"></div> {{-- CSS Spinner --}}
             <p>Loading Recommendations...</p>
-       </div>
+        </div>
+
+
+
+{{-- ===================================== --}}
+{{-- School List Modal (ACCESSIBILITY ENHANCEMENTS) --}}
+{{-- ===================================== --}}
+
+<div id="schoolModal"
+     class="school-modal-window"
+     style="display: none;"
+     role="dialog"  {{--  ARIA: Identifies the element as a dialog window --}}
+     aria-modal="true" {{--  ARIA: Indicates that content outside the dialog is inert (not interactive) --}}
+     aria-labelledby="modalTitle" {{--  ARIA: Points to the element that serves as the dialog's title --}}
+     aria-describedby="schoolListContainer"> {{-- ARIA: Points to the main content of the dialog --}}
+
+    <div class="school-modal-content">
+        <div id="schoolModalHeader" class="school-modal-header">
+            {{-- The h3 will serve as the accessible name for the dialog via aria-labelledby --}}
+            <h3 id="modalTitle" class="school-modal-title">Schools Offering Course</h3>
+            <button id="closeModalBtn" class="school-modal-close-btn" aria-label="Close school list">&times;</button>
+        </div>
+
+        {{-- Added a container for the list to be referenced by aria-describedby --}}
+        <div id="schoolListContainer" class="school-modal-body">
+            <ul id="schoolList" class="school-modal-list">
+                <li>Loading schools...</li> {{-- Initial content --}}
+            </ul>
+        </div>
+    </div>
+</div>
+
+{{-- ... rest of your blade file ... --}}
+
 
     </main>
     @include('layouts.button')

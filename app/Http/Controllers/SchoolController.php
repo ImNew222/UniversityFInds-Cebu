@@ -60,6 +60,7 @@ class SchoolController extends Controller
         // Pass schools data to the view
         return view('schools.index', compact('schools')); // Assuming your view is resources/views/schools/index.blade.php
     }
+    
 
     /**
      * Display the specified school's details.
@@ -72,5 +73,7 @@ class SchoolController extends Controller
 
         // Pass the specific school data (with programs and requirements) to the detail view
         return view('schools.show', compact('school')); // Assuming view is resources/views/schools/show.blade.php
+    
+        
     }
 }

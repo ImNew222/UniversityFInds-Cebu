@@ -4,25 +4,32 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany; // Make sure this is imported
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class AcademicProgram extends Model
 {
     use HasFactory;
 
-    // Define the table name explicitly if it doesn't follow Laravel's convention
-    // (Laravel usually guesses 'academic_programs' correctly from 'AcademicProgram')
-    // protected $table = 'academic_programs'; // Usually not needed
-
-    // Allow these fields to be mass-assigned (useful for seeding)
-    protected $fillable = ['name', 'description'];
+    protected $fillable = ['name', 'description']; // Assuming these are your fillable fields
 
     /**
-     * The skills that are associated with this academic program.
+     * The skills associated with this academic program.
      */
     public function skills(): BelongsToMany
     {
-        // Link to the Skill model via the 'academic_program_skill' pivot table
+        // Assumes your pivot table for skills is 'academic_program_skill'
         return $this->belongsToMany(Skill::class, 'academic_program_skill');
     }
+
+    /**
+     * The schools that offer this academic program.
+     */
+    public function schools(): BelongsToMany
+    {
+        // This uses the 'academic_program_school' pivot table we just created.
+        // Laravel will assume the foreign keys in the pivot table are
+        // 'academic_program_id' and 'school_id' based on the model names.
+        return $this->belongsToMany(School::class, 'academic_program_school');
+    }
 }
+?>

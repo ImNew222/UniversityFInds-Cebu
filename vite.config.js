@@ -50,6 +50,7 @@ export default defineConfig({
                 "resources/css/about.css",
                 "resources/js/about.js",
                 "resources/css/rec.css",
+                "resources/js/recommend2.js",
             ],
             refresh: true,
         }),

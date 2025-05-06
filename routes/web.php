@@ -62,6 +62,8 @@ Route::get('/schools', [SchoolController::class, 'index'])->name('schools.index'
 Route::get('/schools/{school:slug}', [SchoolController::class, 'show'])->name('schools.show');
 
 
+
+
 // --- Admin Routes ---
 Route::prefix('admin')
     ->middleware(['auth']) // Group protected by login
@@ -78,6 +80,8 @@ Route::prefix('admin')
         Route::resource('requirements', RequirementController::class);
         Route::resource('users', AdminUserController::class);
     });
+
+
 
 
 // --- Breeze Default / Profile Routes ---

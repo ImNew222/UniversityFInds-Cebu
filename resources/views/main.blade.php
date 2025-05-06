@@ -9,20 +9,19 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Main Pages</title>
     @vite(['resources/js/scrollmagin.js','resources/css/main.css', 'resources/css/box.css', 'resources/css/buttonup.css', 'resources/css/preloader.css'])
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('imgs/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('imgs/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('imgs/favicon-16x16.png') }}">
+    <link rel="manifest" href="{{ asset('imgs/site.webmanifest') }}">
+        
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/plugins/animation.gsap.min.js"></script>
-
-{{-- Optional: For debugging ScrollMagic scenes visually --}}
-{{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/plugins/debug.addIndicators.min.js"></script> --}}
-
     <style>
         .background {
             background: url('{{ asset('imgs/background-univ.png') }}') no-repeat center center;
             background-size: cover;
         }
     </style>
+
 </head>
 
 <body>

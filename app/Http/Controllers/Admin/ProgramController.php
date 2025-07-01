@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Program; // Import the Program model
 use App\Models\School;  // Import School model if needed elsewhere
-use Illuminate\Http\Request;
-use Illuminate\View\View; // Import View
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request; // Import View
+use Illuminate\View\View;
 
 class ProgramController extends Controller
 {
@@ -67,6 +67,7 @@ class ProgramController extends Controller
     {
         // Fetch schools for the dropdown
         $schools = School::orderBy('name')->get();
+
         // Ensure view exists: resources/views/admin/programs/edit.blade.php
         return view('admin.programs.edit', compact('program', 'schools'));
     }

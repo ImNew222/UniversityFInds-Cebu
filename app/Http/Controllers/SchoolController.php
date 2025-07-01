@@ -27,7 +27,7 @@ class SchoolController extends Controller
         }
 
         // Apply type filter only if specific types are selected
-        if (!empty($types)) {
+        if (! empty($types)) {
             $query->whereIn('type', $types);
         }
         // Else, if neither checkbox is specifically 'on' but they exist (maybe defaulted), show all.
@@ -44,15 +44,14 @@ class SchoolController extends Controller
         $sortDirection = $request->input('direction', 'asc'); // Default ascending
 
         // Validate sort parameters if necessary
-        if (!in_array($sortBy, ['name', 'created_at'])) { // Add other valid sort columns if needed
+        if (! in_array($sortBy, ['name', 'created_at'])) { // Add other valid sort columns if needed
             $sortBy = 'name';
         }
-        if (!in_array($sortDirection, ['asc', 'desc'])) {
+        if (! in_array($sortDirection, ['asc', 'desc'])) {
             $sortDirection = 'asc';
         }
 
         $query->orderBy($sortBy, $sortDirection);
-
 
         // Get the schools (consider pagination for many schools)
         $schools = $query->get(); // Or $query->paginate(10); for pagination
@@ -60,7 +59,6 @@ class SchoolController extends Controller
         // Pass schools data to the view
         return view('schools.index', compact('schools')); // Assuming your view is resources/views/schools/index.blade.php
     }
-    
 
     /**
      * Display the specified school's details.
@@ -73,7 +71,6 @@ class SchoolController extends Controller
 
         // Pass the specific school data (with programs and requirements) to the detail view
         return view('schools.show', compact('school')); // Assuming view is resources/views/schools/show.blade.php
-    
-        
+
     }
 }

@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\University;
+use Illuminate\Http\Request;
 
 class UniversityController extends Controller
 {
@@ -30,6 +30,4 @@ class UniversityController extends Controller
         // Load school.blade.php with universities data
         return view('school', compact('universities'));
     }
-
-
 }

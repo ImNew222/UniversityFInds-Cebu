@@ -32,4 +32,3 @@ class AcademicProgram extends Model
         return $this->belongsToMany(School::class, 'academic_program_school');
     }
 }
-?>

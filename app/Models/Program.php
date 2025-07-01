@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo; // Import BelongsTo
 
 /**
- * 
- *
  * @property int $id
  * @property int $school_id
  * @property string $name
@@ -17,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo; // Import BelongsTo
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \App\Models\School $school
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Program newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Program newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Program query()
@@ -27,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo; // Import BelongsTo
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Program whereName($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Program whereSchoolId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Program whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class Program extends Model

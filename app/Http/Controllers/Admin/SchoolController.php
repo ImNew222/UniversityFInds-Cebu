@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Admin; // Correct namespace for Admin controllers
 
 use App\Http\Controllers\Controller; // Base controller
 use App\Models\School;               // Your School model
-use Illuminate\Http\Request;         // To handle form requests
-use Illuminate\Support\Str;          // For generating slugs
+use Illuminate\Http\RedirectResponse;         // To handle form requests
+use Illuminate\Http\Request;          // For generating slugs
 use Illuminate\Support\Facades\Storage; // For handling file uploads/deletions
-use Illuminate\View\View;            // To return views
-use Illuminate\Http\RedirectResponse; // To handle redirects
+use Illuminate\Support\Str;            // To return views
+use Illuminate\View\View; // To handle redirects
 
 class SchoolController extends Controller
 {
@@ -97,9 +97,7 @@ class SchoolController extends Controller
      * Uses Route Model Binding.
      */
     public function edit(School $school): View
-
     {
-
 
         // Return the edit form view, passing the existing school data
         return view('admin.schools.edit', compact('school'));
@@ -115,7 +113,7 @@ class SchoolController extends Controller
         // 1. Validate the incoming data
         // Note the unique rule change: ignore the current school's ID
         $validatedData = $request->validate([
-            'name' => 'required|string|max:255|unique:schools,name,' . $school->id,
+            'name' => 'required|string|max:255|unique:schools,name,'.$school->id,
             'type' => 'required|in:public,private',
             'address' => 'required|string|max:500',
             'about' => 'nullable|string',

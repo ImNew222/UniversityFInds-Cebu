@@ -5,13 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 // routes/web.php (Top of file)
 // ... other use statements ...
-use App\Http\Controllers\Admin\ProgramController;
-
 use App\Models\Requirement;
 use App\Models\School;
-use Illuminate\View\View;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class RequirementController extends Controller
 {
@@ -32,8 +30,6 @@ class RequirementController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-
-
     public function create(): View // Make sure return type hint is there
     {
         // Fetch all schools to populate the dropdown in the form
@@ -43,9 +39,6 @@ class RequirementController extends Controller
         // Ensure view exists: resources/views/admin/requirements/create.blade.php
         return view('admin.requirements.create', compact('schools'));
     }
-
-
-
 
     /**
      * Store a newly created resource in storage.
@@ -81,6 +74,7 @@ class RequirementController extends Controller
     public function edit(Requirement $requirement): View
     {
         $schools = School::orderBy('name')->get();
+
         // Ensure view exists: resources/views/admin/requirements/edit.blade.php
         return view('admin.requirements.edit', compact('requirement', 'schools'));
     }
@@ -112,6 +106,7 @@ class RequirementController extends Controller
     public function destroy(Requirement $requirement): RedirectResponse
     {
         $requirement->delete();
+
         return redirect()->route('admin.requirements.index')
             ->with('success', 'Requirement deleted successfully!');
     }

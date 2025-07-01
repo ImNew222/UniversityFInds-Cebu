@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 class SchoolListController extends Controller
 {
     public function rizwoods()

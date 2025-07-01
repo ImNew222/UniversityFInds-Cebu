@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo; // Import BelongsTo
 
 /**
- * 
- *
  * @property int $id
  * @property int $school_id
  * @property string $name
@@ -16,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo; // Import BelongsTo
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \App\Models\School $school
+ *
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Requirement newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Requirement newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Requirement query()
@@ -25,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo; // Import BelongsTo
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Requirement whereName($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Requirement whereSchoolId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Requirement whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class Requirement extends Model
@@ -32,7 +32,7 @@ class Requirement extends Model
     use HasFactory;
 
     protected $fillable = [
-        'school_id', //important
+        'school_id', // important
         'name',
         'icon_class',
     ];

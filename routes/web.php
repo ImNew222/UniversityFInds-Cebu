@@ -1,21 +1,18 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-// Controllers used for public routes
-use App\Http\Controllers\SchoolController; // For public /schools and /schools/{slug}
-use App\Http\Controllers\SchoolListController; // For /rizwoods, /cts, /cec (if still needed)
-use App\Http\Controllers\UniversityController; // If needed
-use App\Http\Controllers\RecommendationController; // Assuming you create this controller
-// Breeze Profile Controller
-use App\Http\Controllers\ProfileController;
-
-
-
-// Admin Controllers (Imported with aliases where specified)
-use App\Http\Controllers\Admin\SchoolController as AdminSchoolController;
 use App\Http\Controllers\Admin\ProgramController;
-use App\Http\Controllers\Admin\RequirementController;
-use App\Http\Controllers\Admin\UserController as AdminUserController;
+// Controllers used for public routes
+use App\Http\Controllers\Admin\RequirementController; // For public /schools and /schools/{slug}
+use App\Http\Controllers\Admin\SchoolController as AdminSchoolController; // For /rizwoods, /cts, /cec (if still needed)
+use App\Http\Controllers\Admin\UserController as AdminUserController; // If needed
+use App\Http\Controllers\ProfileController; // Assuming you create this controller
+// Breeze Profile Controller
+use App\Http\Controllers\RecommendationController;
+// Admin Controllers (Imported with aliases where specified)
+use App\Http\Controllers\SchoolController;
+use App\Http\Controllers\SchoolListController;
+use App\Http\Controllers\UniversityController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -61,9 +58,6 @@ Route::get('/cec', [SchoolListController::class, 'cec'])->name('schooList.cec');
 Route::get('/schools', [SchoolController::class, 'index'])->name('schools.index');
 Route::get('/schools/{school:slug}', [SchoolController::class, 'show'])->name('schools.show');
 
-
-
-
 // --- Admin Routes ---
 Route::prefix('admin')
     ->middleware(['auth']) // Group protected by login
@@ -81,9 +75,6 @@ Route::prefix('admin')
         Route::resource('users', AdminUserController::class);
     });
 
-
-
-
 // --- Breeze Default / Profile Routes ---
 
 // Default Breeze dashboard route (requires auth, separate from admin dashboard)
@@ -98,21 +89,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-
-
-
-     Route::middleware('web')->group(function () { // <-- Add this wrapper
-        Route::get('/recommendations', [RecommendationController::class, 'showForm'])->name('recommendations.show');
-        Route::get('/recommendations/fetch', [RecommendationController::class, 'fetchRecommendations'])->name('recommendations.fetch');
-    }); // <-- Add closing brace and semicolon
+Route::middleware('web')->group(function () { // <-- Add this wrapper
+    Route::get('/recommendations', [RecommendationController::class, 'showForm'])->name('recommendations.show');
+    Route::get('/recommendations/fetch', [RecommendationController::class, 'fetchRecommendations'])->name('recommendations.fetch');
+}); // <-- Add closing brace and semicolon
 // We likely don't need the /schools/find route anymore for this specific workflow
 // Route::get('/schools/find', ...)->name('schools.find'); // Can be commented out or removed if unused
 
 // --- Breeze Authentication Routes (Login, Register, etc.) ---
-require __DIR__ . '/auth.php';
-
-
-
+require __DIR__.'/auth.php';
 
 // FLASK API
 

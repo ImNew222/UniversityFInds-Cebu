@@ -51,6 +51,7 @@ export default defineConfig({
                 "resources/js/about.js",
                 "resources/css/rec.css",
                 "resources/js/recommend2.js",
+               " resources/css/footer.css",
             ],
             refresh: true,
         }),

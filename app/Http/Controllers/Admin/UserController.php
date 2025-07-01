@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
-use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
-use App\Models\User; // Import the User model
+use App\Models\User;
+use Illuminate\Http\RedirectResponse; // Import the User model
 use Illuminate\Http\Request;
-use Illuminate\View\View;   // Import View
-use Illuminate\Http\RedirectResponse; // Import RedirectResponse
-
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;   // Import View
+use Illuminate\Validation\Rule; // Import RedirectResponse
+use Illuminate\View\View;
 
 class UserController extends Controller
 {
@@ -89,7 +88,6 @@ class UserController extends Controller
         if (Auth::user()->id === $user->id) { // Use Auth facade
             return redirect()->route('admin.users.index')->with('error', 'You cannot delete your own account!');
         }
-
 
         // Delete the user
         $user->delete();

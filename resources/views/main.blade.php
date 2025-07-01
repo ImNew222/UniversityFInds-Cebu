@@ -8,7 +8,7 @@
 
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Main Pages</title>
-    @vite(['resources/js/scrollmagin.js','resources/css/main.css', 'resources/css/box.css', 'resources/css/buttonup.css', 'resources/css/preloader.css'])
+    @vite(['resources/css/main.css', 'resources/css/box.css', 'resources/css/buttonup.css', 'resources/css/preloader.css'])
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('imgs/apple-touch-icon.png') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('imgs/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('imgs/favicon-16x16.png') }}">
@@ -17,7 +17,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <style>
         .background {
-            background: url('{{ asset('imgs/background-univ.png') }}') no-repeat center center;
+            background: url("{{ asset('imgs/background-univ.png') }}") no-repeat center center;
             background-size: cover;
         }
     </style>

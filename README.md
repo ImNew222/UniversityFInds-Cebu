@@ -51,12 +51,6 @@ npm run build
 php artisan serve
 ```
 
-## Default Admin Credentials
-
-```
-Email: admin@universityfinds.com
-Password: admin123
-```
 
 ## Project Structure
 

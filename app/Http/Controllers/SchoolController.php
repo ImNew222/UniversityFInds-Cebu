@@ -54,7 +54,7 @@ class SchoolController extends Controller
         $query->orderBy($sortBy, $sortDirection);
 
         // Get the schools (consider pagination for many schools)
-        $schools = $query->get(); // Or $query->paginate(10); for pagination
+        $schools = $query->paginate(12)->withQueryString();
 
         // Pass schools data to the view
         return view('schools.index', compact('schools')); // Assuming your view is resources/views/schools/index.blade.php

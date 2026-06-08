@@ -1,48 +1,25 @@
-   <!DOCTYPE html>
-   <html lang="en">
-
-   <head>
-       <meta charset="UTF-8">
-       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-       <meta http-equiv="X-UA-Compatible" content="ie=edge">
-       <title>Document</title>
-       @vite('resources/css/footer.css')
-       
-
-   </head>
-
-   <body>
-
-
-
-       <footer id="footer">
-           <div class="col col1">
-               <h3 class="content-h">UniversityFinds</h3>
-               <div class="social">
-
-                   <a href="#" target="_blank" class="link"><img src="https://assets.codepen.io/9051928/x.png"
-                           alt="" /></a>
-                   <a href="#" target="_blank" class="link"><img
-                           src="https://assets.codepen.io/9051928/youtube_1.png" alt="" /></a>
-               </div>
-               <p style="color: #818181; font-size: smaller">2025 © All Rights Reserved</p>
-           </div>
-           <div class="col col2">
-               <p>About</p>
-               <p>Our mission</p>
-               <p>Privacy Policy</p>
-               <p>Terms of service</p>
-           </div>
-           <div class="col col3">
-               <p>Services</p>
-               <p>Testing</p>
-               <p>Join our team</p>
-               <a href="{{ route('login') }}""><p>Admin | Login</p></a>
-               
-           </div>
-           <div class="backdrop"></div>
-       </footer>
-
-   </body>
-
-   </html>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h3>University<span>Finds</span></h3>
+            <p>Cebu City University Finder & Program Recommendations</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navigate</h4>
+            <a href="{{ route('schools.index') }}">Universities</a>
+            <a href="{{ route('map') }}">Map</a>
+            <a href="{{ route('recommendations.show') }}">Recommendations</a>
+        </div>
+        <div class="footer-links">
+            <h4>More</h4>
+            <a href="{{ route('about') }}">About Us</a>
+            <a href="{{ route('login') }}">Admin Login</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="footer-bottom">© {{ date('Y') }} UniversityFinds. All Rights Reserved.</div>
+    </div>
+</footer>
+<button class="scroll-top" id="scroll-top" aria-label="Scroll to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>

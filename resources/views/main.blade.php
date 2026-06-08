@@ -1,217 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.app')
+@section('title', 'Home')
 
-<head>
-    <script src="https://unpkg.com/lenis@1.2.3/dist/lenis.min.js"></script> 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Main Pages</title>
-    @vite(['resources/css/main.css', 'resources/css/box.css', 'resources/css/buttonup.css', 'resources/css/preloader.css'])
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('imgs/apple-touch-icon.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('imgs/favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('imgs/favicon-16x16.png') }}">
-    <link rel="manifest" href="{{ asset('imgs/site.webmanifest') }}">
-        
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <style>
-        .background {
-            background: url("{{ asset('imgs/background-univ.png') }}") no-repeat center center;
-            background-size: cover;
-        }
-    </style>
-
-</head>
-
-<body>
-
-
-
-    <a id="button"></a>
-    <div class="parent">
-        <div class="div1">
-            <nav class="navbar">
-                <div class="container">
-
-                    <div class="navbar-header">
-                        <button class="navbar-toggler" data-toggle="open-navbar1">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </button>
-                        <a href="{{ route('main') }}"
-                            style="display: flex; align-items: center; text-decoration: none;">
-                            <img class="main-logo" src="{{ asset('imgs/logo-main.png') }}" alt="University Background"
-                                style="width: 65px; height: auto; margin-right: 10px;">
-                            <h4>University<span style="color: #007BFF;">Finds</span>
-                            </h4>
-                        </a>
-                    </div>
-
-                    <div class="navbar-menu" id="open-navbar1">
-                        <ul class="navbar-nav">
-                            <li class="active"><a href="#">Home</a></li>
-                            <li class="navbar-dropdown">
-                                <a href="#" class="dropdown-toggler" data-dropdown="my-dropdown-id">
-                                    Find a Course <i class="fa fa-angle-down"></i>
-                                </a>
-                                <ul class="dropdown" id="my-dropdown-id">
-                                    <li><a href="#">Actions</a></li>
-                                    <li><a href="#">Something else here</a></li>
-                                    <li class="separator"></li>
-                                    <li><a href="#">Seprated link</a></li>
-                                    <li class="separator"></li>
-                                    <li><a href="#">One more seprated link.</a></li>
-                                </ul>
-                            </li>
-                            <li class="navbar-dropdown">
-                                <a href="{{ route('school') }}" class="dropdown-toggler" data-dropdown="blog">
-                                    Find a university <i class="fa fa-angle-down"></i>
-                                </a>
-
-                                <!--
-                                <ul class="dropdown" id="blog">
-                                    <li><a href="#">Some category</a></li>
-                                    <li><a href="#">Some another category</a></li>
-                                    <li class="separator"></li>
-                                    <li><a href="#">Seprated link</a></li>
-                                    <li class="separator"></li>
-                                    <li><a href="#">One more seprated link.</a></li>
-                                </ul>
-                            -->
-                            </li>
-                            <li><a href="{{ url('about') }}">About</a></li>
-
-                        </ul>
-                    </div>
-                </div>
-            </nav>
-
-            <script>
-                // Other important pens.
-                // Map: https://codepen.io/themustafaomar/pen/ZEGJeZq
-                // Dashboard: https://codepen.io/themustafaomar/pen/jLMPKm
-
-                let dropdowns = document.querySelectorAll('.navbar .dropdown-toggler')
-                let dropdownIsOpen = false
-
-                // Handle dropdown menues
-                if (dropdowns.length) {
-                    // Usually I don't recommend doing this (adding many event listeners to elements have the same handler)
-                    // Instead use event delegation: https://javascript.info/event-delegation
-                    // Why: https://gomakethings.com/why-event-delegation-is-a-better-way-to-listen-for-events-in-vanilla-js
-                    // But since we only have two dropdowns, no problem with that. 
-                    dropdowns.forEach((dropdown) => {
-                        dropdown.addEventListener('click', (event) => {
-                            let target = document.querySelector(`#${event.target.dataset.dropdown}`)
-
-                            if (target) {
-                                if (target.classList.contains('show')) {
-                                    target.classList.remove('show')
-                                    dropdownIsOpen = false
-                                } else {
-                                    target.classList.add('show')
-                                    dropdownIsOpen = true
-                                }
-                            }
-                        })
-                    })
-                }
-
-                // Handle closing dropdowns if a user clicked the body
-                window.addEventListener('mouseup', (event) => {
-                    if (dropdownIsOpen) {
-                        dropdowns.forEach((dropdownButton) => {
-                            let dropdown = document.querySelector(`#${dropdownButton.dataset.dropdown}`)
-                            let targetIsDropdown = dropdown == event.target
-
-                            if (dropdownButton == event.target) {
-                                return
-                            }
-
-                            if ((!targetIsDropdown) && (!dropdown.contains(event.target))) {
-                                dropdown.classList.remove('show')
-                            }
-                        })
-                    }
-                })
-
-                // Open links in mobiles
-                function handleSmallScreens() {
-                    document.querySelector('.navbar-toggler')
-                        .addEventListener('click', () => {
-                            let navbarMenu = document.querySelector('.navbar-menu')
-
-                            if (!navbarMenu.classList.contains('active')) {
-                                navbarMenu.classList.add('active')
-                            } else {
-                                navbarMenu.classList.remove('active')
-                            }
-                        })
-                }
-
-                handleSmallScreens()
-            </script>
-
-        </div>
-        <div class="div2" id="feature-boxes">
-            <div class="background">
-                <div class="overlay"></div>
-                <div class="content">
-                    <h1>CEBU CITY UNIVERSITY FINDER AND PROGRAM RECOMMENDATIONS</h1>
-                    <div class="buttons">
-                        <a href="{{ route('school') }}">
-                            <button>Explore Universities</button>
-                        </a>
-                        <a href="#">
-                            <button>Find Your Ideal Program</button>
-                        </a>
-                    </div>
-                </div>
-            </div>
+@section('content')
+<section class="hero">
+    <div class="container">
+        <h1>Cebu City University Finder &<br>Program Recommendations</h1>
+        <p>Discover the best universities and academic programs in Cebu City. Get personalized recommendations based on your skills and interests.</p>
+        <div class="hero-actions">
+            <a href="{{ route('schools.index') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-university"></i> Explore Universities
+            </a>
+            <a href="{{ route('recommendations.show') }}" class="btn btn-outline btn-lg">
+                <i class="fas fa-lightbulb"></i> Find Your Program
+            </a>
         </div>
     </div>
+</section>
 
-    <div class="container_div" id="feature-boxes">
-        <a href="{{ route('univ') }}">
-            <div class="box">
-                <div class="icon">
-                    <img src="{{ asset('imgs/icon-glass.png') }}" alt="Location Icon">
+<section class="section">
+    <div class="container">
+        <div class="feature-grid">
+            <a href="{{ route('map') }}" class="feature-card">
+                <div class="feature-icon">
+                    <img src="{{ asset('imgs/icon-glass.png') }}" alt="Map">
                 </div>
-                <h3>LOCATION PROXIMITY MAP</h3>
-                <p><a href="#">Find universities near you</a></p>
-            </div>
-        </a>
-
-
-        <a href="{{ route('recommendations.show') }}">
-            <div class="box">
-                <div class="icon">
-                    <img src="{{ asset('imgs/skill-icon.png') }}" alt="Location Icon">
+                <h3>Location Proximity Map</h3>
+                <p>Find universities near you with interactive directions</p>
+            </a>
+            <a href="{{ route('recommendations.show') }}" class="feature-card">
+                <div class="feature-icon">
+                    <img src="{{ asset('imgs/skill-icon.png') }}" alt="Skills">
                 </div>
                 <h3>Skill-Based Recommendations</h3>
-                <p><a href="{{ route('recommendations.show') }}">
-                    Get personalized course suggestions</a></p>
-            </div>
-        </a>
-
-        <div class="box" >
-            <div class="box">
-                <div class="icon">
-                    <img src="{{ asset('imgs/assessment-icon.png') }}" alt="Location Icon">
+                <p>Get personalized course suggestions based on your skills</p>
+            </a>
+            <a href="{{ route('schools.index') }}" class="feature-card">
+                <div class="feature-icon">
+                    <img src="{{ asset('imgs/assessment-icon.png') }}" alt="Assessment">
                 </div>
-                <h3>Career-path Assessment</h3>
-                <p><a href="#">Discover programs that match your strengths</a></p>
-
-
-            </div>
+                <h3>University Directory</h3>
+                <p>Browse and compare universities across Cebu City</p>
+            </a>
         </div>
     </div>
-
-    @include('layouts.footer')
-    @include('layouts.button')
-
-</body>
-
-</html>
+</section>
+@endsection

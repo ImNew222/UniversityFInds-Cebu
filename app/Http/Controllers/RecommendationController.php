@@ -107,7 +107,7 @@ class RecommendationController extends Controller
 
         // Redirect back to the showForm route, flashing the results/error and input to the session
         // Ensure the fragment ID matches the ID of your results section in the Blade file
-        return redirect()->route('recommendations.show', ['_fragment' => 'results-section'])
+        return redirect(route('recommendations.show') . '#results-section')
             ->with([
                 'recommendations' => $recommendations, // Pass results (or empty array)
                 'error' => $error,                   // Pass error (or null)
